@@ -1,0 +1,47 @@
+name: telegram-bot-for-banking
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: "3.14"
+    image: telegram-bot-for-banking:0.1.0
+    container_name: tgb-bot
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    # Даёт доступ к агенту, запущенному на самом хосте:
+    # AGENT_BASE_URL=http://host.docker.internal:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # Опциональное усиление безопасности. ВНИМАНИЕ: на некоторых окружениях
+    # (проверено: kernel 7.0.0, Docker daemon 29.10.0) no-new-privileges ломает
+    # exec любых бинарников в контейнере — даже /bin/sh в чистом alpine:3.22,
+    # контейнер уходит в бесконечный рестарт с "operation not permitted".
+    # Раскомментируйте только после проверки на вашем хосте.
+    # security_opt:
+    #   - no-new-privileges:true
+
+    networks:
+      - bot-net
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+networks:
+  bot-net:
+    driver: bridge

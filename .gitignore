@@ -1,0 +1,31 @@
+# Environments
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.omo/
+
+# Secrets — never commit real tokens
+.env
+.env.*
+.env.example
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+.env.example

@@ -1,0 +1,30 @@
+# Контекст сборки: в образ попадают только pyproject.toml, uv.lock и bot/
+
+# VCS
+.git
+.gitignore
+.omo/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+
+# Окружения и кэши
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Секреты в образ не попадают — только шаблон
+.env
+.env.*
+!.env.example
+
+# Тесты и CI в runtime-образе не нужны
+tests/
+.github/

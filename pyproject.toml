@@ -1,0 +1,27 @@
+[project]
+name = "telegram-bot-for-banking"
+version = "0.1.0"
+description = "MVP Telegram-бота: клиент существующего ИИ-агента (POST /api/v1/chat)"
+readme = "readme.md"
+requires-python = ">=3.11,<3.16"
+dependencies = [
+    "aiogram>=3.34,<4",
+    "httpx>=0.29,<1",
+    "pydantic>=2.8,<2.15",
+    "pydantic-settings>=2.16,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4,<10",
+    "pytest-asyncio>=1.5,<2",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false
