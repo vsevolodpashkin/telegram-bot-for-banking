@@ -14,7 +14,7 @@ import logging
 from typing import Protocol
 
 import httpx
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ValidationError, Field
 
 __all__ = [
     "AgentClient",
@@ -44,14 +44,15 @@ class AgentResponseError(AgentError):
 class ChatRequest(BaseModel):
     """Тело запроса к ``POST /api/v1/chat``."""
 
-    message: str
+    message: str = Field(min_length=1, description="Сообщение пользователя агента")
     session_id: str
 
 
 class ChatResponse(BaseModel):
     """Тело ответа агента."""
-
-    reply: str
+    
+    answer: str
+    steps: int = Field(description="Число шагов работы агента")
 
 
 class AgentClient(Protocol):
@@ -73,7 +74,7 @@ class HttpAgentClient:
     def __init__(
         self,
         base_url: str,
-        chat_path: str = "/api/v1/chat",
+        chat_path: str = "/v1/chat",
         timeout: float = 30.0,
         token: str | None = None,
         client: httpx.AsyncClient | None = None,
@@ -152,7 +153,7 @@ class HttpAgentClient:
                 "Ответ агента не соответствует контракту {'reply': str}"
             ) from exc
 
-        return parsed.reply
+        return parsed.answer
 
     async def aclose(self) -> None:
         """Закрыть внутренний HTTP-клиент. Идемпотентно.
